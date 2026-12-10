@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122042-FB9A-hardin-a203980-five-column-array-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $(n+1)\\times 5$ arrays with entries in $\\{0,1,2\\}$ satisfying the following conditions. In each contiguous $2\\times 2$ block, the two entries on the main diagonal are unequal, and the two entries on the other diagonal are also unequal. Scan the whole array row by row, from left to right in each row. Whenever an entry is $c$, every label smaller than $c$ must have appeared earlier in that scan. Labels may be unused.\n\nProve that for every integer $n\\ge 5$,\n$$\na(n)=15a(n-1)-270a(n-3)+324a(n-4).\n$$",
+          "title": "Hardin’s OEIS A203980 recurrence for five-column arrays",
+          "value": "The recurrence determines the full sequence from its first four counts, giving an exact way to compute counts for arbitrarily long five-column arrays."
+        },
+        "zh": {
+          "statement": "对于每个整数 $n\\ge 1$，令 $a(n)$ 为满足以下条件的 $(n+1)\\times 5$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。在每个连续的 $2\\times 2$ 子块中，主对角线上的两个元素互不相等，副对角线上的两个元素也互不相等。按行从上到下、每行从左到右扫描整个数组。每当遇到元素 $c$，每个小于 $c$ 的标签都必须已在此前出现。允许有标签未用到。\n\n证明对每个整数 $n\\ge 5$，\n$$\na(n)=15a(n-1)-270a(n-3)+324a(n-4).\n$$",
+          "title": "Hardin 的 OEIS A203980 五列数组计数递推",
+          "value": "这个递推式由前四项确定整个数列，从而可精确计算任意长度的五列数组个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A203980, FORMULA, first line (“Empirical”). See NAME for the arrays and OFFSET (1,1) for indexing.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is the credited author of the OEIS sequence. TrureTuring issue #31593 registers the empirical recurrence for all indices at least five. The fixed Lean declaration HardinA203980Strip.result proves it for the literal canonical array count.",
+        "revision": "603effd89f1ab720faf026bfda8ca07a8de6879b",
+        "sha256": "85ca78fa6664ce845539bc0bbc7581942d11a93a48f19ad29b184693d556cb0a"
+      },
+      "state": "preparing",
+      "target_digest": "1ffd7ee5f9611e5cb06f25087b5488c067cd7a874099b89518620eddc29cc747"
+    }
+  }
 }
