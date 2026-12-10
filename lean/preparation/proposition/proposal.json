@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $(n+1)\\times 5$ arrays with entries in $\\{0,1,2\\}$ satisfying the following conditions.",
+      "id": "array-domain-and-count",
+      "lean_fragment": "/-- Count arrays with both diagonal pairs unequal in each adjacent square and with row-major first occurrences. -/\ndef hardin203980Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin (n + 1) × Fin 5 → Fin 3 =>\n    @hardin203980Canonical (Fin (n + 1) × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold hardin203980Canonical; infer_instance\n  (Finset.univ.filter fun f : Fin (n + 1) × Fin 5 → Fin 3 =>\n    hardin203980Defects ∅ hardin203980Between (List.ofFn fun i j => f (i, j)) = 0 ∧\n    (@hardin203980Canonical (Fin (n + 1) × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each contiguous $2\\times 2$ block, the two entries on the main diagonal are unequal, and the two entries on the other diagonal are also unequal.",
+      "id": "diagonal-and-antidiagonal",
+      "lean_fragment": "private def hardin203980Between : Finset (Fin 5 × Fin 5) :=\n  {(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3)}\n\nprivate def hardin203980BondDefects {q k : ℕ} (edges : Finset (Fin k × Fin k))\n    (r t : Fin k → Fin q) : ℕ :=\n  (edges.filter fun e => r e.1 = t e.2).card\n\nprivate def hardin203980TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      hardin203980BondDefects V r t + hardin203980BondDefects H t t +\n        hardin203980TailDefects H V t ts\n\nprivate def hardin203980Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs => hardin203980BondDefects H r r + hardin203980TailDefects H V r rs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Scan the whole array row by row, from left to right in each row. Whenever an entry is $c$, every label smaller than $c$ must have appeared earlier in that scan. Labels may be unused.",
+      "id": "row-major-labels",
+      "lean_fragment": "private def hardin203980Canonical {C : Type*} [LT C] {q : ℕ} (f : C → Fin q) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\n/-- Count arrays with both diagonal pairs unequal in each adjacent square and with row-major first occurrences. -/\ndef hardin203980Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin (n + 1) × Fin 5 → Fin 3 =>\n    @hardin203980Canonical (Fin (n + 1) × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold hardin203980Canonical; infer_instance\n  (Finset.univ.filter fun f : Fin (n + 1) × Fin 5 → Fin 3 =>\n    hardin203980Defects ∅ hardin203980Between (List.ofFn fun i j => f (i, j)) = 0 ∧\n    (@hardin203980Canonical (Fin (n + 1) × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS indices start at $1$. The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "offset-and-integer-arithmetic",
+      "lean_fragment": "/-- The recurrence at index t + 5, with subtraction in the integers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (hardin203980Count (t + 5) : ℤ) =\n    15 * (hardin203980Count (t + 4) : ℤ) - 270 * (hardin203980Count (t + 2) : ℤ) +\n      324 * (hardin203980Count (t + 1) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 5$,\n$$\na(n)=15a(n-1)-270a(n-3)+324a(n-4).\n$$",
+      "id": "universal-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (hardin203980Count (t + 5) : ℤ) =\n    15 * (hardin203980Count (t + 4) : ℤ) - 270 * (hardin203980Count (t + 2) : ℤ) +\n      324 * (hardin203980Count (t + 1) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-603effd89f1ab720faf026bfda8ca07a8de6879b",
+  "reading": {
+    "en": {
+      "contribution": "The target states that recurrence in the integers for every index at least five using the literal finite-array count. The fixed TrureTuring declaration HardinA203980Strip.result already supplies a proof for that scope.",
+      "credit": "OEIS credits R. H. Hardin for the sequence entry dated 9 January 2012. The first FORMULA line gives the empirical recurrence without a separate byline or date. TrureTuring registered its precise range in issue #31593 and later proved that recurrence.",
+      "motivation": "OEIS A203980 counts canonical three-label arrays on a strip of fixed width five. Its empirical recurrence would determine every later term from the first four counts.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $(n+1)\\times 5$ arrays with entries in $\\{0,1,2\\}$ satisfying the following conditions. In each contiguous $2\\times 2$ block, the two entries on the main diagonal are unequal, and the two entries on the other diagonal are also unequal. Scan the whole array row by row, from left to right in each row. Whenever an entry is $c$, every label smaller than $c$ must have appeared earlier in that scan. Labels may be unused.\n\nProve that for every integer $n\\ge 5$,\n$$\na(n)=15a(n-1)-270a(n-3)+324a(n-4).\n$$",
+      "title": "Hardin’s OEIS A203980 recurrence for five-column arrays"
+    },
+    "zh": {
+      "contribution": "冻结目标对实际有限数组计数，断言从第五项起递推式在整数中成立。TrureTuring 固定声明 HardinA203980Strip.result 已证明这一范围内的递推式。",
+      "credit": "OEIS 将数列条目署名给 R. H. Hardin，日期为 2012 年 1 月 9 日。公式栏第一行的经验递推式没有单独署名或日期。TrureTuring 在第 31593 号议题明确登记递推范围，并给出形式化证明。",
+      "motivation": "OEIS A203980 计数具有规范标号的五列三标签数组。这条经验递推式若成立，前四项就能确定全部后续项。",
+      "statement": "对于每个整数 $n\\ge 1$，令 $a(n)$ 为满足以下条件的 $(n+1)\\times 5$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。在每个连续的 $2\\times 2$ 子块中，主对角线上的两个元素互不相等，副对角线上的两个元素也互不相等。按行从上到下、每行从左到右扫描整个数组。每当遇到元素 $c$，每个小于 $c$ 的标签都必须已在此前出现。允许有标签未用到。\n\n证明对每个整数 $n\\ge 5$，\n$$\na(n)=15a(n-1)-270a(n-3)+324a(n-4).\n$$",
+      "title": "Hardin 的 OEIS A203980 五列数组计数递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122042-FB9A-hardin-a203980-five-column-array-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first count has two rows. At the first recurrence index n = 5, the counts are a(5), a(4), a(2) and a(1). The extra natural input zero in the auxiliary count is outside the proposition.",
+    "correspondence": {
+      "conclusion": "In the integers the count at n equals fifteen times the count at n − 1, minus two hundred seventy times the count at n − 3, plus three hundred twenty-four times the count at n − 4.",
+      "correspondence": "Writing n = t + 5 for t in the natural numbers gives t + 4, t + 2 and t + 1 at the three lags. The target casts each count to the integers before the signed arithmetic.",
+      "definitions": "The count uses all functions from Fin (n + 1) × Fin 5 to Fin 3 that satisfy both diagonal inequalities on every adjacent square and the row-major first-occurrence predicate.",
+      "hypotheses": "The counted arrays have no equal diagonal or antidiagonal endpoints within an adjacent square. Every smaller label has appeared before each occurrence of the current label. The recurrence applies at n at least five.",
+      "reviewer": "site-review-NmYIEpmZ-7iXKTkQFNKn0x70il_9M4c0yAl96djD32s",
+      "scope": "The registered statement covers width five, three available labels and zero equal-endpoint diagonal bonds. The signed Colin Barker generating function on the next FORMULA line has a separate scope.",
+      "source_statement": "OEIS A203980 NAME specifies the arrays, OFFSET starts the sequence at index one, and the first FORMULA line records the empirical recurrence. TrureTuring issue #31593 registers the full range n at least five."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib and defines the count directly. The fixed upstream count and recurrence supply the corresponding positive proof for the separate solution submission.",
+    "domains": "The source uses positive integer sequence indices and the palette 0, 1, 2. Lean models the finite cells and palette with Fin types and uses natural counts followed by integer coercions.",
+    "nonvacuity": "For any positive n, rows alternating between all zero and all one give a legitimate array. Every diagonal joins different labels and the first zero precedes every one.",
+    "preparer": "site-publication-603effd89f1ab720faf026bfda8ca07a8de6879b",
+    "reviewer": "site-review-NmYIEpmZ-7iXKTkQFNKn0x70il_9M4c0yAl96djD32s",
+    "source_sha256": "85ca78fa6664ce845539bc0bbc7581942d11a93a48f19ad29b184693d556cb0a",
+    "target_digest": "1ffd7ee5f9611e5cb06f25087b5488c067cd7a874099b89518620eddc29cc747"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A203980, FORMULA, first line (“Empirical”). See NAME for the arrays and OFFSET (1,1) for indexing.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is the credited author of the OEIS sequence. TrureTuring issue #31593 registers the empirical recurrence for all indices at least five. The fixed Lean declaration HardinA203980Strip.result proves it for the literal canonical array count.",
+    "revision": "603effd89f1ab720faf026bfda8ca07a8de6879b",
+    "sha256": "85ca78fa6664ce845539bc0bbc7581942d11a93a48f19ad29b184693d556cb0a"
+  },
+  "source_digest": "85ca78fa6664ce845539bc0bbc7581942d11a93a48f19ad29b184693d556cb0a",
+  "sources": {
+    "README.md": {
+      "sha256": "85ca78fa6664ce845539bc0bbc7581942d11a93a48f19ad29b184693d556cb0a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def hardin203980Between : Finset (Fin 5 × Fin 5) :=\n  {(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3)}\n\nprivate def hardin203980BondDefects {q k : ℕ} (edges : Finset (Fin k × Fin k))\n    (r t : Fin k → Fin q) : ℕ :=\n  (edges.filter fun e => r e.1 = t e.2).card\n\nprivate def hardin203980TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      hardin203980BondDefects V r t + hardin203980BondDefects H t t +\n        hardin203980TailDefects H V t ts\n\nprivate def hardin203980Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs => hardin203980BondDefects H r r + hardin203980TailDefects H V r rs\n\nprivate def hardin203980Canonical {C : Type*} [LT C] {q : ℕ} (f : C → Fin q) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\n/-- Count arrays with both diagonal pairs unequal in each adjacent square and with row-major first occurrences. -/\ndef hardin203980Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin (n + 1) × Fin 5 → Fin 3 =>\n    @hardin203980Canonical (Fin (n + 1) × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold hardin203980Canonical; infer_instance\n  (Finset.univ.filter fun f : Fin (n + 1) × Fin 5 → Fin 3 =>\n    hardin203980Defects ∅ hardin203980Between (List.ofFn fun i j => f (i, j)) = 0 ∧\n    (@hardin203980Canonical (Fin (n + 1) × Fin 5)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card\n\n/-- The recurrence at index t + 5, with subtraction in the integers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (hardin203980Count (t + 5) : ℤ) =\n    15 * (hardin203980Count (t + 4) : ℤ) - 270 * (hardin203980Count (t + 2) : ℤ) +\n      324 * (hardin203980Count (t + 1) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "1ffd7ee5f9611e5cb06f25087b5488c067cd7a874099b89518620eddc29cc747"
+  },
+  "target_id": "proposition"
+}
