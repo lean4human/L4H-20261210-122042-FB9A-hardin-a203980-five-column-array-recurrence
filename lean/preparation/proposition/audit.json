@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one there are two rows. Every argument used by the target is at least one.",
+      "clause": "array-domain-and-count",
+      "conclusion": "The card of the filtered universal finite set is the number of actual arrays with the specified properties.",
+      "definitions": "Fin (n + 1) × Fin 5 has n + 1 rows and five columns. Fin 3 models precisely the labels zero, one and two.",
+      "dependencies": "The finite function enumeration and filtering use Mathlib. HardinA203980Strip.a uses the same literal count.",
+      "hypotheses": "Membership in the counted set requires zero diagonal defects and the canonical label predicate together.",
+      "nonvacuity": "Alternating uniform zero and one rows furnish an eligible array for each positive source index.",
+      "quantifiers": "The count is defined for each positive integer n in OEIS. The finite enumeration covers every array on those cells.",
+      "scope_and_credit": "The dimensions, palette and count come from NAME and OFFSET of the OEIS entry credited to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last column pairs occur in the explicit bond list. The row recursion ends at the last row and uses only adjacent rows.",
+      "clause": "diagonal-and-antidiagonal",
+      "conclusion": "The zero-defect filter is equivalent to requiring unequal endpoints on both diagonals independently, even when a square uses only two labels.",
+      "definitions": "The eight oriented column pairs connect the two rows along the main and other diagonal of each adjacent square.",
+      "dependencies": "The edge list and nonnegative cardinalities implement the diagonal requirement. The horizontal bond set in the count is empty.",
+      "hypotheses": "A bond records an equality of its endpoints. Its contribution is a natural number, so total zero forces every tested pair to be unequal.",
+      "nonvacuity": "In an alternating zero and one row array each diagonal has endpoints from different rows and different labels.",
+      "quantifiers": "Each consecutive pair of rows and all four consecutive column pairs are checked by the defect computation.",
+      "scope_and_credit": "Both diagonal exclusions appear in the OEIS NAME field. This target fixes the width at five and the defect budget at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell can only carry label zero. Later cells may omit label two, and the scan order continues across row boundaries.",
+      "clause": "row-major-labels",
+      "conclusion": "The canonical predicate enforces the order of first appearances of labels in the whole array.",
+      "definitions": "The order lifted through finProdFinEquiv has row-major rank 5i + j for row i and column j.",
+      "dependencies": "The lifted finite-product order and finProdFinEquiv are used also by the fixed upstream canonical count.",
+      "hypotheses": "An earlier occurrence is required only when the larger label occurs. The palette therefore allows unused labels.",
+      "nonvacuity": "Rows alternating all zero and all one meet canonical order and omit label two.",
+      "quantifiers": "For every cell i and every label b smaller than its entry, the predicate requires an earlier cell j with label b.",
+      "scope_and_credit": "The row-major introduction rule is specified in OEIS NAME and made explicit in the archive Problem section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the least predecessor is t + 1 = 1. Every larger t keeps all predecessor indices in the source sequence.",
+      "clause": "offset-and-integer-arithmetic",
+      "conclusion": "The minus 270 term is ordinary signed subtraction in the displayed integer recurrence.",
+      "definitions": "Counts are natural cardinalities and the displayed equality uses their embeddings in the signed integers.",
+      "dependencies": "Integer casts in Target.lean determine the subtraction domain, and the upstream result also has type ℤ equality.",
+      "hypotheses": "The OEIS offset starts at one. All shifted predecessor indices in the target respect that offset.",
+      "nonvacuity": "The parameter t = 0 is admissible and the first count used at that boundary is defined on two rows.",
+      "quantifiers": "The index domain for the recurrence is all integers at least five, represented by all natural t with n = t + 5.",
+      "scope_and_credit": "OFFSET supplies the starting index. Integer arithmetic makes explicit the signed formula in the first FORMULA line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the target is the first source instance at n = 5, with predecessor indices four, two and one.",
+      "clause": "universal-recurrence",
+      "conclusion": "The target has coefficients 15, −270 and 324 at lags one, three and four. The absent lag two has coefficient zero.",
+      "definitions": "The symbols a(n) and hardin203980Count n both refer to the cardinality of the specified canonical arrays.",
+      "dependencies": "The positive source conclusion is exactly the fixed HardinA203980Strip.result after identifying the two counts and reindexing.",
+      "hypotheses": "The offset and array membership conditions are encoded in the count and reindexing. The equality has no extra premise on t.",
+      "nonvacuity": "Every natural t gives an instance with a finite array domain, and the alternating-row construction witnesses eligible arrays throughout.",
+      "quantifiers": "The universal natural parameter t covers each integer n at least five by the unique choice t = n − 5.",
+      "scope_and_credit": "The anonymous empirical first FORMULA line provides the coefficients and TrureTuring issue #31593 records the full range. Barker’s second line is a separate assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67aac97cdd882e0d6e9b5ccf8b8446a86e5288cf06ac31ee5891edf59949b74c",
+  "repository": "lean4human/L4H-20261210-122042-FB9A-hardin-a203980-five-column-array-recurrence",
+  "reviewer_operation": "site-review-NmYIEpmZ-7iXKTkQFNKn0x70il_9M4c0yAl96djD32s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README accounts for the array dimensions and palette, both diagonal exclusions, the whole-array row-major convention, and the offset and signed arithmetic. The Lean count implements every one of these definitions, and the recurrence at t + 5 covers precisely all n at least five with the three exact lags in OEIS A203980 FORMULA line one as registered in issue #31593. The same page records a separately credited generating function on FORMULA line two whose formal-series identity is outside the registered recurrence.",
+  "source_digest": "85ca78fa6664ce845539bc0bbc7581942d11a93a48f19ad29b184693d556cb0a",
+  "target_id": "proposition"
+}
