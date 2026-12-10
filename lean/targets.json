@@ -24,6 +24,30 @@
           "value": "这个递推式由前四项确定整个数列，从而可精确计算任意长度的五列数组个数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first count has two rows. At the first recurrence index n = 5, the counts are a(5), a(4), a(2) and a(1). The extra natural input zero in the auxiliary count is outside the proposition.",
+        "correspondence": {
+          "conclusion": "In the integers the count at n equals fifteen times the count at n − 1, minus two hundred seventy times the count at n − 3, plus three hundred twenty-four times the count at n − 4.",
+          "correspondence": "Writing n = t + 5 for t in the natural numbers gives t + 4, t + 2 and t + 1 at the three lags. The target casts each count to the integers before the signed arithmetic.",
+          "definitions": "The count uses all functions from Fin (n + 1) × Fin 5 to Fin 3 that satisfy both diagonal inequalities on every adjacent square and the row-major first-occurrence predicate.",
+          "hypotheses": "The counted arrays have no equal diagonal or antidiagonal endpoints within an adjacent square. Every smaller label has appeared before each occurrence of the current label. The recurrence applies at n at least five.",
+          "reviewer": "site-review-NmYIEpmZ-7iXKTkQFNKn0x70il_9M4c0yAl96djD32s",
+          "scope": "The registered statement covers width five, three available labels and zero equal-endpoint diagonal bonds. The signed Colin Barker generating function on the next FORMULA line has a separate scope.",
+          "source_statement": "OEIS A203980 NAME specifies the arrays, OFFSET starts the sequence at index one, and the first FORMULA line records the empirical recurrence. TrureTuring issue #31593 registers the full range n at least five."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib and defines the count directly. The fixed upstream count and recurrence supply the corresponding positive proof for the separate solution submission.",
+        "domains": "The source uses positive integer sequence indices and the palette 0, 1, 2. Lean models the finite cells and palette with Fin types and uses natural counts followed by integer coercions.",
+        "evidence": {
+          "audit_sha256": "944400006675c31128425ad9f35b8e0a3b7184f058ed75583feeb89ea9a232a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "67aac97cdd882e0d6e9b5ccf8b8446a86e5288cf06ac31ee5891edf59949b74c"
+        },
+        "nonvacuity": "For any positive n, rows alternating between all zero and all one give a legitimate array. Every diagonal joins different labels and the first zero precedes every one.",
+        "preparer": "site-publication-603effd89f1ab720faf026bfda8ca07a8de6879b",
+        "reviewer": "site-review-NmYIEpmZ-7iXKTkQFNKn0x70il_9M4c0yAl96djD32s",
+        "source_sha256": "85ca78fa6664ce845539bc0bbc7581942d11a93a48f19ad29b184693d556cb0a",
+        "target_digest": "1ffd7ee5f9611e5cb06f25087b5488c067cd7a874099b89518620eddc29cc747"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "603effd89f1ab720faf026bfda8ca07a8de6879b",
         "sha256": "85ca78fa6664ce845539bc0bbc7581942d11a93a48f19ad29b184693d556cb0a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ffd7ee5f9611e5cb06f25087b5488c067cd7a874099b89518620eddc29cc747"
     }
   }
