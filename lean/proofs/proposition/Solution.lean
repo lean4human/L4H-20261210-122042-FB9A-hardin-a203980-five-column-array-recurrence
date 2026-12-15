@@ -8,42 +8,35 @@ open D5.S3.StatisticalMechanics.Potts.DiagonalStripDefects.HardinA203980StripDat
 open D5.S3.StatisticalMechanics.Potts.StripDefects.DefectTransfer
 open D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233177Canonical (Canonical)
 
-open private hardin203980Between hardin203980Defects hardin203980Canonical
-  from hardin203980Count
-open private hardin203980BondDefects hardin203980TailDefects from hardin203980Defects
+open private hardin203980Between hardin203980BondDefects hardin203980TailDefects
+  hardin203980Defects hardin203980Canonical from Target
+
+private theorem hardin203980_tail_eq (row : Fin 5 → Fin 3) (rows : List (Fin 5 → Fin 3)) :
+    hardin203980TailDefects ∅ between row rows = tailDefects ∅ between row rows := by
+  induction rows generalizing row with
+  | nil => simp only [hardin203980TailDefects, tailDefects]
+  | cons next rest ih =>
+    simp only [hardin203980TailDefects, tailDefects, hardin203980BondDefects, bondDefects,
+      Finset.filter_empty, Finset.card_empty, Nat.zero_add, Nat.add_zero, ih next]
 
 private theorem hardin203980_defects_eq (rows : List (Fin 5 → Fin 3)) :
     hardin203980Defects ∅ between rows = defects ∅ between rows := by
   cases rows with
   | nil => simp only [hardin203980Defects, defects]
-  | cons row rows =>
-    induction rows generalizing row with
-    | nil =>
-      simp only [hardin203980Defects, hardin203980TailDefects, hardin203980BondDefects,
-        defects, tailDefects, bondDefects, Finset.filter_empty, Finset.card_empty,
-        Nat.zero_add, Nat.add_zero]
-    | cons next rest ih =>
-      have target_step :
-          hardin203980Defects ∅ between (row :: next :: rest) =
-            bondDefects between row next + hardin203980Defects ∅ between (next :: rest) := by
-        simp only [hardin203980Defects, hardin203980TailDefects, hardin203980BondDefects,
-          bondDefects, Finset.filter_empty, Finset.card_empty, Nat.zero_add, Nat.add_zero]
-      have upstream_step :
-          defects ∅ between (row :: next :: rest) =
-            bondDefects between row next + defects ∅ between (next :: rest) := by
-        simp only [defects, tailDefects, bondDefects, Finset.filter_empty, Finset.card_empty,
-          Nat.zero_add, Nat.add_zero, Nat.add_assoc]
-      rw [target_step, upstream_step, ih next]
+  | cons row rest =>
+    simp only [hardin203980Defects, defects, hardin203980BondDefects, bondDefects,
+      Finset.filter_empty, Finset.card_empty, Nat.zero_add, hardin203980_tail_eq]
 
 private theorem hardin203980_count_eq (n : ℕ) : hardin203980Count n = a n := by
   have edges_eq : hardin203980Between = between := by decide +kernel
   have horizontal_eq : horizontal = (∅ : Finset (Fin 5 × Fin 5)) := by decide +kernel
   unfold hardin203980Count a
   apply congrArg Finset.card
-  ext f
+  apply Finset.ext
+  intro f
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, edges_eq, horizontal_eq,
-    hardin203980_defects_eq, hardin203980Canonical, Canonical] <;> aesop
+    hardin203980_defects_eq, hardin203980Canonical, Canonical]
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro t
-  simpa only [hardin203980_count_eq, Nat.cast_mul, Nat.cast_ofNat] using result t
+  simpa only [hardin203980_count_eq] using result t
