@@ -12,32 +12,28 @@ open private hardin203980Between hardin203980Defects hardin203980Canonical
   from hardin203980Count
 open private hardin203980BondDefects hardin203980TailDefects from hardin203980Defects
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem hardin203980_defects_eq (rows : List (Fin 5 → Fin 3)) :
     hardin203980Defects ∅ between rows = defects ∅ between rows := by
-  first
-  | rfl
-  | cases rows with
-    | nil => rfl
-    | cons row rows =>
-      induction rows generalizing row with
-      | nil => rfl
-      | cons next rest ih =>
-        have target_step :
-            hardin203980Defects ∅ between (row :: next :: rest) =
-              bondDefects between row next + hardin203980Defects ∅ between (next :: rest) := by
-          simp only [hardin203980Defects, hardin203980TailDefects, hardin203980BondDefects,
-            bondDefects, Finset.filter_empty, Finset.card_empty, Nat.zero_add, Nat.add_zero]
-        have upstream_step :
-            defects ∅ between (row :: next :: rest) =
-              bondDefects between row next + defects ∅ between (next :: rest) := by
-          have add_empty (b d : ℕ) : 0 + (b + 0 + d) = b + (0 + d) := by
-            simp only [Nat.zero_add, Nat.add_zero]
-          first
-          | exact add_empty (bondDefects between row next) _
-          | rfl
-          | simp [defects, tailDefects, bondDefects, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
-        rw [target_step, upstream_step, ih next]
+  cases rows with
+  | nil => simp only [hardin203980Defects, defects]
+  | cons row rows =>
+    induction rows generalizing row with
+    | nil =>
+      simp only [hardin203980Defects, hardin203980TailDefects, hardin203980BondDefects,
+        defects, tailDefects, bondDefects, Finset.filter_empty, Finset.card_empty,
+        Nat.zero_add, Nat.add_zero]
+    | cons next rest ih =>
+      have target_step :
+          hardin203980Defects ∅ between (row :: next :: rest) =
+            bondDefects between row next + hardin203980Defects ∅ between (next :: rest) := by
+        simp only [hardin203980Defects, hardin203980TailDefects, hardin203980BondDefects,
+          bondDefects, Finset.filter_empty, Finset.card_empty, Nat.zero_add, Nat.add_zero]
+      have upstream_step :
+          defects ∅ between (row :: next :: rest) =
+            bondDefects between row next + defects ∅ between (next :: rest) := by
+        simp only [defects, tailDefects, bondDefects, Finset.filter_empty, Finset.card_empty,
+          Nat.zero_add, Nat.add_zero, Nat.add_assoc]
+      rw [target_step, upstream_step, ih next]
 
 private theorem hardin203980_count_eq (n : ℕ) : hardin203980Count n = a n := by
   have edges_eq : hardin203980Between = between := by decide +kernel
